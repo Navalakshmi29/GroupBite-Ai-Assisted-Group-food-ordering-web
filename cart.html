@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - GroupBite 🛒</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff8f0; }
+
+    nav {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: white; font-size: 28px;
+      font-weight: bold; cursor: pointer;
+    }
+    nav .nav-links a {
+      color: white; text-decoration: none;
+      margin-left: 25px; font-size: 16px;
+    }
+
+    .page-title {
+      text-align: center;
+      padding: 40px 20px 10px;
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* ── EMPTY CART ── */
+    .empty-cart {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-cart div { font-size: 80px; margin-bottom: 20px; }
+    .empty-cart h2  { font-size: 26px; color: #333; margin-bottom: 10px; }
+    .empty-cart p   { color: #888; font-size: 16px; margin-bottom: 25px; }
+    .empty-cart button {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none;
+      padding: 14px 35px; border-radius: 25px;
+      font-size: 17px; font-weight: bold; cursor: pointer;
+    }
+
+    /* ── CART ITEMS ── */
+    .cart-item {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .item-left h3 { font-size: 18px; color: #333; margin-bottom: 4px; }
+    .item-left p  { font-size: 13px; color: #888; }
+    .item-left .item-price {
+      font-size: 16px; font-weight: bold;
+      color: #ff6b35; margin-top: 6px;
+    }
+
+    /* ── QUANTITY CONTROL ── */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ff6b35;
+      background: white; color: #ff6b35;
+      font-size: 20px; font-weight: bold;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .qty-btn:hover { background: #ff6b35; color: white; }
+
+    .qty-num {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      background: #fff0f0; color: #e53e3e;
+      border: none; padding: 6px 14px;
+      border-radius: 12px; font-size: 13px;
+      cursor: pointer; margin-left: 10px;
+      font-weight: bold;
+    }
+    .remove-btn:hover { background: #e53e3e; color: white; }
+
+    /* ── BILL SUMMARY ── */
+    .bill {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .bill h2 {
+      font-size: 22px; color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #eee;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .bill-row.total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      border-top: 2px dashed #eee;
+      padding-top: 15px;
+      margin-top: 5px;
+    }
+
+    .bill-row.total span:last-child { color: #ff6b35; }
+
+    /* ── CHECKOUT BUTTON ── */
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none;
+      padding: 18px;
+      border-radius: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .checkout-btn:hover { transform: scale(1.02); }
+
+    /* ── PROMO CODE ── */
+    .promo {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 10px;
+    }
+
+    .promo input {
+      flex: 1; padding: 12px 16px;
+      border: 2px solid #eee;
+      border-radius: 12px; font-size: 15px;
+      outline: none;
+    }
+    .promo input:focus { border-color: #ff6b35; }
+
+    .promo button {
+      background: #ff6b35; color: white;
+      border: none; padding: 12px 22px;
+      border-radius: 12px; font-size: 15px;
+      font-weight: bold; cursor: pointer;
+    }
+
+    .promo-msg {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .promo-msg.success { color: #48bb78; }
+    .promo-msg.error   { color: #e53e3e; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">
+      🍕 GroupBite
+    </div>
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="index.html">🍽️ Menu</a>
+    </div>
+  </nav>
+
+  <h1 class="page-title">🛒 Your Cart</h1>
+
+  <div class="container" id="cartContainer"></div>
+
+<script>
+
+  // ── PROMO CODES ──
+  const promoCodes = {
+    'WELCOME20' : 20,
+    'GROUPBITE' : 15,
+    'TASTY10'   : 10
+  }
+
+  let discount = 0
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]')
+
+  // ── RENDER CART ──
+  function renderCart() {
+    const container = document.getElementById('cartContainer')
+    cart = JSON.parse(localStorage.getItem('cart') || '[]')
+
+    // Empty cart
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div>🛒</div>
+          <h2>Your cart is empty!</h2>
+          <p>Looks like you haven't added anything yet.</p>
+          <button onclick="window.location.href='index.html'">
+            Browse Restaurants 🍽️
+          </button>
+        </div>`
+      return
+    }
+
+    // Group by restaurant
+    const restaurants = [...new Set(cart.map(i => i.restaurant))]
+
+    let itemsHTML = ''
+    restaurants.forEach(restName => {
+      const items = cart.filter(i => i.restaurant === restName)
+      itemsHTML += `
+        <div style="background:#fff3e0; border-radius:12px; 
+          padding:10px 15px; margin-bottom:10px; 
+          font-weight:bold; color:#ff6b35; font-size:15px;">
+          🍽️ ${restName}
+        </div>`
+
+      items.forEach(item => {
+        itemsHTML += `
+          <div class="cart-item">
+            <div class="item-left">
+              <h3>${item.name}</h3>
+              <p>₹${item.price} each</p>
+              <div class="item-price">₹${item.price * item.qty}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="qty-control">
+                <button class="qty-btn"
+                  onclick="changeQty(${item.id}, -1)">−</button>
+                <span class="qty-num" id="qty-${item.id}">${item.qty}</span>
+                <button class="qty-btn"
+                  onclick="changeQty(${item.id}, +1)">+</button>
+              </div>
+              <button class="remove-btn"
+                onclick="removeItem(${item.id})">🗑️</button>
+            </div>
+          </div>`
+      })
+    })
+
+    // Bill calculation
+    const subtotal  = cart.reduce((sum, i) => sum + i.price * i.qty, 0)
+    const delivery  = subtotal > 300 ? 0 : 40
+    const discountAmt = Math.round(subtotal * discount / 100)
+    const total     = subtotal + delivery - discountAmt
+
+    // Bill summary
+    const billHTML = `
+      <div class="promo">
+        <input type="text" id="promoInput"
+          placeholder="Enter promo code..." />
+        <button onclick="applyPromo()">Apply</button>
+      </div>
+      <div class="promo-msg" id="promoMsg"></div>
+
+      <div class="bill">
+        <h2>🧾 Bill Summary</h2>
+        <div class="bill-row">
+          <span>Subtotal</span>
+          <span>₹${subtotal}</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Fee</span>
+          <span>${delivery === 0 ? '🎉 FREE' : '₹' + delivery}</span>
+        </div>
+        ${discount > 0 ? `
+        <div class="bill-row" style="color:#48bb78">
+          <span>Discount (${discount}%)</span>
+          <span>− ₹${discountAmt}</span>
+        </div>` : ''}
+        <div class="bill-row total">
+          <span>Total</span>
+          <span>₹${total}</span>
+        </div>
+        <button class="checkout-btn"
+          onclick="goToPayment(${total})">
+          Proceed to Payment 💳
+        </button>
+      </div>
+    `
+
+    container.innerHTML = itemsHTML + billHTML
+  }
+
+  // ── CHANGE QUANTITY ──
+  function changeQty(id, change) {
+    const item = cart.find(i => i.id === id)
+    if (!item) return
+
+    item.qty += change
+
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== id)
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart))
+    renderCart()
+  }
+
+  // ── REMOVE ITEM ──
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id)
+    localStorage.setItem('cart', JSON.stringify(cart))
+    renderCart()
+  }
+
+  // ── APPLY PROMO ──
+  function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase()
+    const msg  = document.getElementById('promoMsg')
+
+    if (promoCodes[code]) {
+      discount = promoCodes[code]
+      msg.textContent = '🎉 Promo applied! ' + discount + '% OFF'
+      msg.className = 'promo-msg success'
+      renderCart()
+    } else {
+      msg.textContent = '❌ Invalid promo code!'
+      msg.className = 'promo-msg error'
+    }
+  }
+
+  // ── GO TO PAYMENT ──
+  function goToPayment(total) {
+    localStorage.setItem('orderTotal', total)
+    window.location.href = 'payment.html'
+  }
+
+  // ── INIT ──
+  renderCart()
+
+</script>
+</body>
+</html>

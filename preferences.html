@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Preferences - GroupBite 🍽️</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff8f0; }
+
+    nav {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: white; font-size: 28px;
+      font-weight: bold; cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero h1 { font-size: 36px; margin-bottom: 8px; }
+    .hero p  { font-size: 16px; opacity: 0.9; }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 20px 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 18px;
+    }
+
+    /* ── CHIPS (SELECT OPTIONS) ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      padding: 9px 18px;
+      border: 2px solid #eee;
+      border-radius: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #555;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: white;
+    }
+    .chip:hover  { border-color: #6c63ff; color: #6c63ff; }
+    .chip.active {
+      background: #6c63ff;
+      border-color: #6c63ff;
+      color: white;
+    }
+
+    /* ── BUDGET SLIDER ── */
+    .budget-display {
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #6c63ff;
+      margin-bottom: 10px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #6c63ff;
+      height: 6px;
+      cursor: pointer;
+    }
+    .budget-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 6px;
+    }
+
+    /* ── ALLERGY CHECKBOXES ── */
+    .allergy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .allergy-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .allergy-item:hover { border-color: #e53e3e; }
+    .allergy-item.selected {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+    .allergy-item input { width: 18px; height: 18px; accent-color: #e53e3e; }
+    .allergy-item label { font-size: 14px; color: #555; cursor: pointer; font-weight: 600; }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white; border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+    }
+    .submit-btn:hover { transform: scale(1.02); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">
+      🍕 GroupBite
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🍽️ Your Food Preferences</h1>
+    <p id="heroSub">Tell us what you love — AI will do the rest!</p>
+  </div>
+
+  <div class="container">
+
+    <!-- CUISINE -->
+    <div class="card">
+      <h2>🍛 Favourite Cuisines</h2>
+      <div class="chips" id="cuisineChips">
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍛 Indian</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍕 Italian</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍜 Chinese</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍔 American</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🌮 Mexican</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍣 Japanese</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🥗 Healthy</div>
+        <div class="chip" onclick="toggleChip(this, 'cuisine')">🍰 Desserts</div>
+      </div>
+    </div>
+
+    <!-- DIET TYPE -->
+    <div class="card">
+      <h2>🥦 Diet Type</h2>
+      <div class="chips" id="dietChips">
+        <div class="chip" onclick="toggleChip(this, 'diet')">🌿 Vegetarian</div>
+        <div class="chip" onclick="toggleChip(this, 'diet')">🥩 Non-Vegetarian</div>
+        <div class="chip" onclick="toggleChip(this, 'diet')">🥚 Eggetarian</div>
+        <div class="chip" onclick="toggleChip(this, 'diet')">🌱 Vegan</div>
+        <div class="chip" onclick="toggleChip(this, 'diet')">🕌 Halal</div>
+        <div class="chip" onclick="toggleChip(this, 'diet')">🔥 Keto</div>
+      </div>
+    </div>
+
+    <!-- SPICE LEVEL -->
+    <div class="card">
+      <h2>🌶️ Spice Level</h2>
+      <div class="chips">
+        <div class="chip" onclick="toggleChip(this, 'spice')">😌 Mild</div>
+        <div class="chip" onclick="toggleChip(this, 'spice')">😊 Medium</div>
+        <div class="chip" onclick="toggleChip(this, 'spice')">🌶️ Spicy</div>
+        <div class="chip" onclick="toggleChip(this, 'spice')">🔥 Extra Spicy</div>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="card">
+      <h2>💰 Budget per Person</h2>
+      <div class="budget-display">₹<span id="budgetVal">300</span></div>
+      <input type="range" min="100" max="1000" value="300" step="50"
+        id="budgetSlider" oninput="updateBudget(this.value)"/>
+      <div class="budget-labels">
+        <span>₹100</span>
+        <span>₹500</span>
+        <span>₹1000</span>
+      </div>
+    </div>
+
+    <!-- ALLERGIES -->
+    <div class="card">
+      <h2>⚠️ Allergies / Avoid</h2>
+      <div class="allergy-grid">
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="nuts"/>
+          <label for="nuts">🥜 Nuts</label>
+        </div>
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="dairy"/>
+          <label for="dairy">🥛 Dairy</label>
+        </div>
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="gluten"/>
+          <label for="gluten">🌾 Gluten</label>
+        </div>
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="seafood"/>
+          <label for="seafood">🦐 Seafood</label>
+        </div>
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="eggs"/>
+          <label for="eggs">🥚 Eggs</label>
+        </div>
+        <div class="allergy-item" onclick="toggleAllergy(this)">
+          <input type="checkbox" id="soy"/>
+          <label for="soy">🫘 Soy</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button class="submit-btn" onclick="submitPreferences()">
+      🤖 Get AI Recommendation →
+    </button>
+
+  </div>
+
+<script>
+
+  // ── SHOW USER NAME ──
+  window.onload = function() {
+    const name = localStorage.getItem('myName') || 'Friend'
+    document.getElementById('heroSub').textContent =
+      'Hey ' + name + '! Tell us what you love 😊'
+  }
+
+  // ── TOGGLE CHIP ──
+  function toggleChip(el, group) {
+    // For diet and spice — only one selection
+    if (group === 'diet' || group === 'spice') {
+      el.closest('.card').querySelectorAll('.chip')
+        .forEach(c => c.classList.remove('active'))
+    }
+    el.classList.toggle('active')
+  }
+
+  // ── TOGGLE ALLERGY ──
+  function toggleAllergy(el) {
+    el.classList.toggle('selected')
+    const cb = el.querySelector('input[type="checkbox"]')
+    cb.checked = !cb.checked
+  }
+
+  // ── UPDATE BUDGET ──
+  function updateBudget(val) {
+    document.getElementById('budgetVal').textContent = val
+  }
+
+  // ── GET SELECTED CHIPS ──
+  function getSelected(containerId) {
+    const chips = document.querySelectorAll(`#${containerId} .chip.active`)
+    return Array.from(chips).map(c => c.textContent.trim())
+  }
+
+  // ── GET ALLERGIES ──
+  function getAllergies() {
+    const items = document.querySelectorAll('.allergy-item.selected label')
+    return Array.from(items).map(l => l.textContent.trim())
+  }
+
+  // ── SUBMIT PREFERENCES ──
+  function submitPreferences() {
+    const cuisines  = getSelected('cuisineChips')
+    const diet      = getSelected('dietChips')
+    const spice     = document.querySelector('.chip.active') // get spice
+    const budget    = document.getElementById('budgetSlider').value
+    const allergies = getAllergies()
+    const name      = localStorage.getItem('myName') || 'Friend'
+
+    // Build preference object
+    const prefs = {
+      name      : name,
+      cuisines  : cuisines.length > 0 ? cuisines : ['Any'],
+      diet      : diet.length > 0 ? diet : ['Any'],
+      budget    : budget,
+      allergies : allergies.length > 0 ? allergies : ['None'],
+    }
+
+    // Save my preferences
+    localStorage.setItem('myPreferences', JSON.stringify(prefs))
+
+    // Add to room members
+    let room = JSON.parse(localStorage.getItem('currentRoom') || 'null')
+    if (room) {
+      const member = room.members.find(m => m.name === name)
+      if (member) {
+        member.status = 'done'
+        member.prefs  = prefs
+      }
+      localStorage.setItem('currentRoom', JSON.stringify(room))
+    }
+
+    // Go to AI result page
+    window.location.href = 'ai-result.html'
+  }
+
+</script>
+</body>
+</html>

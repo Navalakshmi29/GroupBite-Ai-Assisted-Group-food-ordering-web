@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GroupBite 🍕</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8f0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    nav .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    nav .nav-links a:hover { text-decoration: underline; }
+
+    .cart-icon {
+      background: white;
+      color: #ff6b35;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      text-decoration: none !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 { font-size: 52px; margin-bottom: 15px; }
+    .hero p  { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-bar input {
+      padding: 15px 25px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      width: 350px;
+      outline: none;
+    }
+
+    .search-bar button {
+      padding: 15px 30px;
+      background: white;
+      color: #ff6b35;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ── GROUP BANNER ── */
+    .group-banner {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin: 30px 40px;
+      border-radius: 20px;
+    }
+
+    .group-banner h2 { font-size: 26px; margin-bottom: 8px; }
+    .group-banner p  { font-size: 16px; margin-bottom: 15px; opacity: 0.9; }
+
+    .group-banner button {
+      background: white;
+      color: #6c63ff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .group-banner button:hover { background: #f0edff; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+      margin: 40px 0 20px;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 0 40px 20px;
+    }
+
+    .category-btn {
+      background: white;
+      border: 2px solid #ff6b35;
+      color: #ff6b35;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      background: #ff6b35;
+      color: white;
+    }
+
+    /* ── RESTAURANT CARDS ── */
+    .restaurants {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 20px 40px 60px;
+    }
+
+    .restaurant-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .restaurant-card:hover { transform: translateY(-5px); }
+
+    .restaurant-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-info { padding: 15px; }
+
+    .card-info h3 { font-size: 20px; color: #333; margin-bottom: 5px; }
+
+    .card-info .tags {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .card-info .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rating {
+      background: #48bb78;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .delivery-time { color: #888; font-size: 14px; }
+
+    .offer-tag {
+      background: #fff3e0;
+      color: #ff6b35;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">🍕 GroupBite</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="group.html">Group Order</a>
+      <a href="cart.html" class="cart-icon">🛒 Cart <span id="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🍔 Hungry? Let's Eat!</h1>
+    <p>Order food from your favorite restaurants — or let AI decide for your group!</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search restaurants or dishes..." oninput="filterRestaurants()"/>
+      <button onclick="filterRestaurants()">Search 🔍</button>
+    </div>
+  </div>
+
+  <!-- GROUP ORDER BANNER -->
+  <div class="group-banner">
+    <h2>🤝 Ordering with Friends?</h2>
+    <p>Create a group room — everyone picks preferences — AI finds the perfect food for all!</p>
+    <button onclick="window.location.href='group.html'">Start Group Order 🚀</button>
+  </div>
+
+  <!-- CATEGORIES -->
+  <h2 class="section-title">🍽️ Restaurants Near You</h2>
+  <div class="categories">
+    <button class="category-btn active" onclick="filterByCategory('all', this)">All</button>
+    <button class="category-btn" onclick="filterByCategory('indian', this)">🍛 Indian</button>
+    <button class="category-btn" onclick="filterByCategory('chinese', this)">🍜 Chinese</button>
+    <button class="category-btn" onclick="filterByCategory('pizza', this)">🍕 Pizza</button>
+    <button class="category-btn" onclick="filterByCategory('burger', this)">🍔 Burger</button>
+    <button class="category-btn" onclick="filterByCategory('dessert', this)">🍰 Dessert</button>
+  </div>
+
+  <!-- RESTAURANT CARDS -->
+  <div class="restaurants" id="restaurantGrid"></div>
+
+  <script>
+    // ── RESTAURANT DATA ──
+    const restaurants = [
+      {
+        id: 1,
+        name: "Spice Garden",
+        category: "indian",
+        tags: "North Indian • Biryani • Curry",
+        rating: "4.5",
+        time: "30-40 min",
+        offer: "50% OFF up to ₹100",
+        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400"
+      },
+      {
+        id: 2,
+        name: "Dragon Palace",
+        category: "chinese",
+        tags: "Chinese • Noodles • Dim Sum",
+        rating: "4.2",
+        time: "25-35 min",
+        offer: "Free delivery",
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400"
+      },
+      {
+        id: 3,
+        name: "Pizza Planet",
+        category: "pizza",
+        tags: "Pizza • Pasta • Italian",
+        rating: "4.7",
+        time: "20-30 min",
+        offer: "Buy 1 Get 1 Free",
+        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400"
+      },
+      {
+        id: 4,
+        name: "Burger Barn",
+        category: "burger",
+        tags: "Burgers • Fries • Shakes",
+        rating: "4.3",
+        time: "15-25 min",
+        offer: "20% OFF on first order",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"
+      },
+      {
+        id: 5,
+        name: "Sweet Tooth",
+        category: "dessert",
+        tags: "Cakes • Ice Cream • Waffles",
+        rating: "4.6",
+        time: "20-30 min",
+        offer: "Free dessert above ₹300",
+        img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400"
+      },
+      {
+        id: 6,
+        name: "Biryani House",
+        category: "indian",
+        tags: "Biryani • Kebabs • Raita",
+        rating: "4.8",
+        time: "35-45 min",
+        offer: "₹50 OFF above ₹200",
+        img: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=400"
+      }
+    ]
+
+    let currentCategory = 'all'
+
+    // ── RENDER CARDS ──
+    function renderRestaurants(list) {
+      const grid = document.getElementById('restaurantGrid')
+      grid.innerHTML = ''
+      list.forEach(r => {
+        grid.innerHTML += `
+          <div class="restaurant-card" onclick="goToMenu(${r.id})">
+            <img src="${r.img}" alt="${r.name}" onerror="this.src='https://via.placeholder.com/400x180?text=Food'"/>
+            <div class="card-info">
+              <h3>${r.name}</h3>
+              <div class="tags">${r.tags}</div>
+              <div class="meta">
+                <span class="rating">⭐ ${r.rating}</span>
+                <span class="delivery-time">🕐 ${r.time}</span>
+              </div>
+              <div class="offer-tag">🏷️ ${r.offer}</div>
+            </div>
+          </div>`
+      })
+    }
+
+    // ── FILTER BY CATEGORY ──
+    function filterByCategory(cat, btn) {
+      currentCategory = cat
+      document.querySelectorAll('.category-btn')
+        .forEach(b => b.classList.remove('active'))
+      btn.classList.add('active')
+      applyFilters()
+    }
+
+    // ── FILTER BY SEARCH ──
+    function filterRestaurants() {
+      applyFilters()
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('searchInput').value.toLowerCase()
+      let filtered = restaurants
+
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(r => r.category === currentCategory)
+      }
+
+      if (search) {
+        filtered = filtered.filter(r =>
+          r.name.toLowerCase().includes(search) ||
+          r.tags.toLowerCase().includes(search)
+        )
+      }
+
+      renderRestaurants(filtered)
+    }
+
+    // ── GO TO MENU ──
+    function goToMenu(id) {
+      localStorage.setItem('selectedRestaurant', id)
+      window.location.href = 'restaurant.html'
+    }
+
+    // ── CART COUNT ──
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]')
+      document.getElementById('cart-count').textContent = cart.length
+    }
+
+    // ── INIT ──
+    renderRestaurants(restaurants)
+    updateCartCount()
+  </script>
+
+</body>
+</html>

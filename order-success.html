@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Placed! - GroupBite 🎉</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-box {
+      background: white;
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    /* ── CHECKMARK ANIMATION ── */
+    .checkmark {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 50px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0%   { transform: scale(0); }
+      70%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .success-box h1 {
+      font-size: 30px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      color: #888;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    /* ── ORDER DETAILS ── */
+    .order-details {
+      background: #fff8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row span:first-child { color: #888; }
+    .detail-row span:last-child  { font-weight: bold; color: #333; }
+
+    /* ── DELIVERY TIME ── */
+    .delivery-time {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    .delivery-time p   { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+    .delivery-time h2  { font-size: 36px; font-weight: bold; }
+
+    /* ── PROGRESS BAR ── */
+    .progress {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .progress h3 {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 10%;
+      width: 80%; height: 3px;
+      background: #eee;
+    }
+    .steps::after {
+      content: '';
+      position: absolute;
+      top: 18px; left: 10%;
+      width: 30%; height: 3px;
+      background: #ff6b35;
+      animation: progress 2s ease forwards;
+    }
+    @keyframes progress {
+      from { width: 0; }
+      to   { width: 30%; }
+    }
+    .step { text-align: center; position: relative; }
+    .step-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 3px solid #eee;
+      background: white;
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin: 0 auto 6px;
+    }
+    .step-dot.done {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+    .step p { font-size: 11px; color: #888; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.2s;
+    }
+    .btn-primary:hover { transform: scale(1.02); }
+
+    .btn-secondary {
+      width: 100%;
+      background: white;
+      color: #ff6b35;
+      border: 2px solid #ff6b35;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #fff3ee; }
+  </style>
+</head>
+<body>
+
+  <div class="success-box">
+
+    <!-- CHECKMARK -->
+    <div class="checkmark">✓</div>
+
+    <h1>Order Placed! 🎉</h1>
+    <p>Your food is being prepared with love!</p>
+
+    <!-- ORDER DETAILS -->
+    <div class="order-details" id="orderDetails"></div>
+
+    <!-- DELIVERY TIME -->
+    <div class="delivery-time">
+      <p>⏱️ Estimated Delivery Time</p>
+      <h2>30 - 45 mins</h2>
+    </div>
+
+    <!-- ORDER PROGRESS -->
+    <div class="progress">
+      <h3>📦 Order Status</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot done">✓</div>
+          <p>Confirmed</p>
+        </div>
+        <div class="step">
+          <div class="step-dot done">🍳</div>
+          <p>Preparing</p>
+        </div>
+        <div class="step">
+          <div class="step-dot">🛵</div>
+          <p>On the way</p>
+        </div>
+        <div class="step">
+          <div class="step-dot">😊</div>
+          <p>Delivered</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <button class="btn-primary"
+      onclick="window.location.href='index.html'">
+      🍕 Order More Food
+    </button>
+    <button class="btn-secondary"
+      onclick="window.location.href='group.html'">
+      🤝 Try Group Order
+    </button>
+
+  </div>
+
+<script>
+  // ── LOAD ORDER DETAILS ──
+  const order = JSON.parse(localStorage.getItem('lastOrder') || '{}')
+
+  document.getElementById('orderDetails').innerHTML = `
+    <div class="detail-row">
+      <span>Order ID</span>
+      <span>#${order.id || 'GB123456'}</span>
+    </div>
+    <div class="detail-row">
+      <span>Amount Paid</span>
+      <span>₹${order.total || 0}</span>
+    </div>
+    <div class="detail-row">
+      <span>Payment Method</span>
+      <span>${
+        order.method === 'card' ? '💳 Card' :
+        order.method === 'upi'  ? '📱 UPI'  : '💵 Cash'
+      }</span>
+    </div>
+    <div class="detail-row">
+      <span>Deliver To</span>
+      <span>${order.name || 'You'}</span>
+    </div>
+    <div class="detail-row">
+      <span>Address</span>
+      <span>${order.address || 'Your Address'}</span>
+    </div>
+    <div class="detail-row">
+      <span>Order Time</span>
+      <span>${order.time || new Date().toLocaleTimeString()}</span>
+    </div>
+  `
+</script>
+</body>
+</html>

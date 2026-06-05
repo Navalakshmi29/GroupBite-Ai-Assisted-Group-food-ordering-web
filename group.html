@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Group Order - GroupBite 🤝</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff8f0; }
+
+    nav {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: white; font-size: 28px;
+      font-weight: bold; cursor: pointer;
+    }
+    nav .nav-links a {
+      color: white; text-decoration: none;
+      margin-left: 25px; font-size: 16px;
+    }
+    .cart-icon {
+      background: white; color: #ff6b35;
+      padding: 8px 18px; border-radius: 20px;
+      font-weight: bold; text-decoration: none !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h1 { font-size: 42px; margin-bottom: 12px; }
+    .hero p  { font-size: 18px; opacity: 0.9; }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* ── INPUT ── */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .field input:focus { border-color: #6c63ff; }
+
+    /* ── BUTTONS ── */
+    .btn-purple {
+      width: 100%;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white; border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn-purple:hover { transform: scale(1.02); }
+
+    .btn-orange {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn-orange:hover { transform: scale(1.02); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      color: #aaa;
+      font-size: 15px;
+      margin: 10px 0;
+      position: relative;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%; width: 42%;
+      height: 1px;
+      background: #eee;
+    }
+    .divider::before { left: 0; }
+    .divider::after  { right: 0; }
+
+    /* ── ROOM CODE DISPLAY ── */
+    .room-code-box {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      color: white;
+      display: none;
+    }
+    .room-code-box p { font-size: 16px; opacity: 0.9; margin-bottom: 10px; }
+    .room-code {
+      font-size: 52px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      margin-bottom: 15px;
+    }
+    .room-code-box .share-text {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+    .copy-btn {
+      background: white;
+      color: #6c63ff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ── MEMBERS LIST ── */
+    .members-box {
+      display: none;
+    }
+    .members-box h3 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f8f8f8;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .member-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .member-name { font-size: 16px; color: #333; font-weight: 600; }
+    .member-status { font-size: 13px; color: #888; }
+    .status-done   { color: #48bb78 !important; font-weight: bold; }
+
+    /* ── PROCEED BUTTON ── */
+    .proceed-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      color: white; border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s;
+      display: none;
+    }
+    .proceed-btn:hover { transform: scale(1.02); }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .how-it-works h2 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .step-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .step-text h4 { font-size: 16px; color: #333; margin-bottom: 3px; }
+    .step-text p  { font-size: 14px; color: #888; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">
+      🍕 GroupBite
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" class="cart-icon">🛒 Cart</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🤝 Group Order</h1>
+    <p>Order together — let AI pick the perfect food for everyone!</p>
+  </div>
+
+  <div class="container">
+
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works">
+      <h2>🧠 How It Works</h2>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Create a Room</h4>
+          <p>Enter your name and create a group room with a unique code</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Share the Code</h4>
+          <p>Share the room code with your friends so they can join</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Everyone Fills Preferences</h4>
+          <p>Each person fills their food preferences, diet and budget</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>AI Recommends</h4>
+          <p>Our AI analyzes everyone's preferences and suggests the best food!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE OR JOIN -->
+    <div class="card">
+      <h2>🚀 Get Started</h2>
+
+      <!-- CREATE ROOM -->
+      <div class="field">
+        <label>YOUR NAME</label>
+        <input type="text" id="creatorName" placeholder="Enter your name..."/>
+      </div>
+      <button class="btn-purple" onclick="createRoom()">
+        🏠 Create a New Room
+      </button>
+
+      <div class="divider">or</div>
+
+      <!-- JOIN ROOM -->
+      <div class="field">
+        <label>YOUR NAME</label>
+        <input type="text" id="joinerName" placeholder="Enter your name..."/>
+      </div>
+      <div class="field">
+        <label>ROOM CODE</label>
+        <input type="text" id="roomCodeInput"
+          placeholder="Enter 6 digit room code..."
+          maxlength="6"
+          style="text-transform:uppercase; letter-spacing:4px; font-size:20px;"/>
+      </div>
+      <button class="btn-orange" onclick="joinRoom()">
+        🚪 Join Existing Room
+      </button>
+    </div>
+
+    <!-- ROOM CODE DISPLAY (shown after creating) -->
+    <div class="room-code-box" id="roomCodeBox">
+      <p>Your Room Code is</p>
+      <div class="room-code" id="roomCodeDisplay"></div>
+      <div class="share-text">Share this code with your friends!</div>
+      <button class="copy-btn" onclick="copyCode()">
+        📋 Copy Code
+      </button>
+    </div>
+
+    <!-- MEMBERS LIST -->
+    <div class="card members-box" id="membersBox">
+      <h3>👥 Members in Room</h3>
+      <div id="membersList"></div>
+      <button class="proceed-btn" id="proceedBtn"
+        onclick="goToPreferences()">
+        ✅ Fill My Preferences →
+      </button>
+    </div>
+
+  </div>
+
+<script>
+
+  // ── CREATE ROOM ──
+  function createRoom() {
+    const name = document.getElementById('creatorName').value.trim()
+
+    if (!name) {
+      alert('Please enter your name!')
+      return
+    }
+
+    // Generate 6 digit room code
+    const code = Math.random().toString(36)
+      .substring(2, 8).toUpperCase()
+
+    // Save to localStorage
+    const room = {
+      code     : code,
+      creator  : name,
+      members  : [{ name: name, status: 'pending' }],
+      createdAt: new Date().toLocaleTimeString()
+    }
+
+    localStorage.setItem('currentRoom', JSON.stringify(room))
+    localStorage.setItem('myName', name)
+    localStorage.setItem('myRole', 'creator')
+
+    // Show room code
+    document.getElementById('roomCodeDisplay').textContent = code
+    document.getElementById('roomCodeBox').style.display = 'block'
+
+    // Show members
+    showMembers(room)
+
+    // Show proceed button
+    document.getElementById('proceedBtn').style.display = 'block'
+
+    // Scroll down
+    document.getElementById('roomCodeBox')
+      .scrollIntoView({ behavior: 'smooth' })
+  }
+
+  // ── JOIN ROOM ──
+  function joinRoom() {
+    const name = document.getElementById('joinerName').value.trim()
+    const code = document.getElementById('roomCodeInput').value.trim().toUpperCase()
+
+    if (!name) { alert('Please enter your name!'); return }
+    if (code.length !== 6) { alert('Please enter a valid 6 digit room code!'); return }
+
+    // Get existing room
+    let room = JSON.parse(localStorage.getItem('currentRoom') || 'null')
+
+    // If room exists and code matches
+    if (room && room.code === code) {
+      // Check if already joined
+      const exists = room.members.find(m => m.name === name)
+      if (!exists) {
+        room.members.push({ name: name, status: 'pending' })
+        localStorage.setItem('currentRoom', JSON.stringify(room))
+      }
+    } else {
+      // Create new room with this code (simulating joining)
+      room = {
+        code    : code,
+        creator : 'Friend',
+        members : [
+          { name: 'Friend 1', status: 'done' },
+          { name: 'Friend 2', status: 'pending' },
+          { name: name,       status: 'pending' }
+        ]
+      }
+      localStorage.setItem('currentRoom', JSON.stringify(room))
+    }
+
+    localStorage.setItem('myName', name)
+    localStorage.setItem('myRole', 'joiner')
+
+    // Show room code
+    document.getElementById('roomCodeDisplay').textContent = code
+    document.getElementById('roomCodeBox').style.display = 'block'
+
+    // Show members
+    showMembers(room)
+
+    // Show proceed button
+    document.getElementById('proceedBtn').style.display = 'block'
+
+    document.getElementById('roomCodeBox')
+      .scrollIntoView({ behavior: 'smooth' })
+  }
+
+  // ── SHOW MEMBERS ──
+  function showMembers(room) {
+    const box  = document.getElementById('membersBox')
+    const list = document.getElementById('membersList')
+
+    box.style.display = 'block'
+    list.innerHTML = ''
+
+    room.members.forEach(member => {
+      list.innerHTML += `
+        <div class="member-item">
+          <div class="member-avatar">
+            ${member.name.charAt(0).toUpperCase()}
+          </div>
+          <div>
+            <div class="member-name">${member.name}</div>
+            <div class="member-status ${member.status === 'done' ? 'status-done' : ''}">
+              ${member.status === 'done'
+                ? '✅ Preferences filled'
+                : '⏳ Yet to fill preferences'}
+            </div>
+          </div>
+        </div>`
+    })
+  }
+
+  // ── COPY CODE ──
+  function copyCode() {
+    const code = document.getElementById('roomCodeDisplay').textContent
+    navigator.clipboard.writeText(code)
+      .then(() => alert('Code copied! Share it with friends 🎉'))
+      .catch(() => alert('Your code is: ' + code))
+  }
+
+  // ── GO TO PREFERENCES ──
+  function goToPreferences() {
+    window.location.href = 'preferences.html'
+  }
+
+  // ── CHECK IF ALREADY IN ROOM ──
+  window.onload = function() {
+    const room = JSON.parse(localStorage.getItem('currentRoom') || 'null')
+    if (room) {
+      document.getElementById('roomCodeDisplay').textContent = room.code
+      document.getElementById('roomCodeBox').style.display = 'block'
+      showMembers(room)
+      document.getElementById('proceedBtn').style.display = 'block'
+    }
+  }
+
+</script>
+</body>
+</html>

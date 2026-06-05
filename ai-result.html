@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Result - GroupBite 🤖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff8f0; }
+
+    nav {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: white; font-size: 28px;
+      font-weight: bold; cursor: pointer;
+    }
+    nav .nav-links a {
+      color: white; text-decoration: none;
+      margin-left: 25px; font-size: 16px;
+    }
+    .cart-icon {
+      background: white; color: #ff6b35;
+      padding: 8px 18px; border-radius: 20px;
+      font-weight: bold; text-decoration: none !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero h1 { font-size: 38px; margin-bottom: 10px; }
+    .hero p  { font-size: 17px; opacity: 0.9; }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 680px;
+      margin: 30px auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── LOADING ── */
+    .loading-box {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .ai-spinner {
+      width: 80px; height: 80px;
+      border: 6px solid #f0edff;
+      border-top: 6px solid #6c63ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loading-box h2 { font-size: 22px; color: #333; margin-bottom: 8px; }
+    .loading-box p  { color: #888; font-size: 15px; }
+    .loading-steps  { margin-top: 20px; text-align: left; }
+    .loading-step {
+      padding: 8px 0;
+      font-size: 15px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .loading-step.done { color: #48bb78; }
+    .loading-step span { font-size: 18px; }
+
+    /* ── RESULTS ── */
+    .results-box { display: none; }
+
+    /* ── GROUP SUMMARY ── */
+    .group-summary {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .group-summary h2 {
+      font-size: 20px; color: #333;
+      margin-bottom: 15px;
+    }
+    .member-pref {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .member-pref:last-child { border-bottom: none; }
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 16px; font-weight: bold;
+      flex-shrink: 0;
+    }
+    .pref-info h4 { font-size: 15px; color: #333; }
+    .pref-info p  { font-size: 13px; color: #888; }
+
+    /* ── AI BADGE ── */
+    .ai-badge {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: white;
+      border-radius: 20px;
+      padding: 15px 25px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* ── FOOD RECOMMENDATION CARDS ── */
+    .rec-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+      border-left: 5px solid #6c63ff;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .rec-card:hover { transform: translateY(-3px); }
+
+    .rec-card.top {
+      border-left-color: #f7931e;
+      background: linear-gradient(135deg, #fffaf5, white);
+    }
+
+    .top-badge {
+      position: absolute;
+      top: -12px; right: 20px;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .rec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .rec-header h2 { font-size: 22px; color: #333; }
+    .rec-header .emoji { font-size: 36px; }
+
+    .rec-desc {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* ── MATCH TAGS ── */
+    .match-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .match-tag {
+      background: #f0edff;
+      color: #6c63ff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .match-tag.allergy {
+      background: #fff0f0;
+      color: #e53e3e;
+    }
+
+    /* ── MATCH SCORE ── */
+    .match-score {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    .score-label { font-size: 14px; color: #888; font-weight: 600; }
+    .score-bar {
+      flex: 1; height: 8px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      transition: width 1s ease;
+    }
+    .score-num { font-size: 15px; font-weight: bold; color: #6c63ff; }
+
+    /* ── ORDER BUTTON ── */
+    .order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .order-btn:hover { transform: scale(1.02); }
+
+    /* ── VOTE SECTION ── */
+    .vote-section {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .vote-section h2 { font-size: 22px; color: #333; margin-bottom: 8px; }
+    .vote-section p  { color: #888; font-size: 15px; margin-bottom: 20px; }
+    .vote-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .vote-btn {
+      padding: 10px 22px;
+      border-radius: 25px;
+      border: 2px solid #6c63ff;
+      background: white;
+      color: #6c63ff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .vote-btn:hover,
+    .vote-btn.voted {
+      background: #6c63ff;
+      color: white;
+    }
+
+    /* ── NEW ORDER BUTTON ── */
+    .new-order-btn {
+      width: 100%;
+      background: white;
+      color: #6c63ff;
+      border: 2px solid #6c63ff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s;
+    }
+    .new-order-btn:hover { background: #f0edff; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" onclick="window.location.href='index.html'">
+      🍕 GroupBite
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" class="cart-icon">🛒 Cart</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🤖 AI is thinking...</h1>
+    <p>Analyzing everyone's preferences to find the perfect food!</p>
+  </div>
+
+  <div class="container">
+
+    <!-- LOADING BOX -->
+    <div class="loading-box" id="loadingBox">
+      <div class="ai-spinner"></div>
+      <h2>AI is analyzing your group...</h2>
+      <p>This will just take a moment!</p>
+      <div class="loading-steps">
+        <div class="loading-step" id="step1">
+          <span>⏳</span> Reading everyone's preferences...
+        </div>
+        <div class="loading-step" id="step2">
+          <span>⏳</span> Checking diet restrictions & allergies...
+        </div>
+        <div class="loading-step" id="step3">
+          <span>⏳</span> Matching budget for all members...
+        </div>
+        <div class="loading-step" id="step4">
+          <span>⏳</span> Finding best food options...
+        </div>
+        <div class="loading-step" id="step5">
+          <span>⏳</span> Generating AI recommendations...
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS (shown after loading) -->
+    <div class="results-box" id="resultsBox"></div>
+
+  </div>
+
+<script>
+
+  // ── FOOD DATABASE ──
+  const foodOptions = [
+    {
+      name     : "Paneer Butter Masala + Naan",
+      emoji    : "🍛",
+      desc     : "A rich, creamy paneer curry served with soft butter naans. Perfect for groups with vegetarians — loved by everyone!",
+      tags     : ["Vegetarian", "Indian", "Mild-Medium"],
+      score    : 96,
+      price    : "₹240 per person",
+      restaurant: "Spice Garden"
+    },
+    {
+      name     : "Veg Biryani + Raita",
+      emoji    : "🍚",
+      desc     : "Fragrant basmati rice cooked with mixed vegetables and aromatic spices. A crowd-pleaser that suits all diet types!",
+      tags     : ["Vegetarian", "Gluten-Free", "Indian"],
+      score    : 91,
+      price    : "₹260 per person",
+      restaurant: "Biryani House"
+    },
+    {
+      name     : "Margherita Pizza",
+      emoji    : "🍕",
+      desc     : "Classic Italian pizza with fresh tomato sauce and mozzarella. Simple, delicious and loved by every age group!",
+      tags     : ["Vegetarian", "Italian", "Kids Friendly"],
+      score    : 87,
+      price    : "₹249 per person",
+      restaurant: "Pizza Planet"
+    }
+  ]
+
+  // ── LOADING ANIMATION ──
+  function runLoadingSteps() {
+    const steps = ['step1','step2','step3','step4','step5']
+    let i = 0
+
+    const interval = setInterval(() => {
+      if (i < steps.length) {
+        const el = document.getElementById(steps[i])
+        el.querySelector('span').textContent = '✅'
+        el.classList.add('done')
+        i++
+      } else {
+        clearInterval(interval)
+        // Show results after loading
+        setTimeout(showResults, 500)
+      }
+    }, 700)
+  }
+
+  // ── SHOW RESULTS ──
+  function showResults() {
+
+    // Hide loading
+    document.getElementById('loadingBox').style.display = 'none'
+
+    // Get data
+    const room  = JSON.parse(localStorage.getItem('currentRoom') || '{}')
+    const myPrefs = JSON.parse(localStorage.getItem('myPreferences') || '{}')
+    const members = room.members || [{ name: myPrefs.name || 'You', status: 'done' }]
+
+    // Build group summary
+    let membersHTML = ''
+    members.forEach(m => {
+      membersHTML += `
+        <div class="member-pref">
+          <div class="avatar">${m.name.charAt(0).toUpperCase()}</div>
+          <div class="pref-info">
+            <h4>${m.name}</h4>
+            <p>${m.prefs
+              ? m.prefs.cuisines.join(', ') + ' • ₹' + m.prefs.budget
+              : m.status === 'done'
+                ? 'Preferences filled ✅'
+                : 'Pending ⏳'
+            }</p>
+          </div>
+        </div>`
+    })
+
+    // Build recommendation cards
+    let recsHTML = ''
+    foodOptions.forEach((food, index) => {
+      recsHTML += `
+        <div class="rec-card ${index === 0 ? 'top' : ''}">
+          ${index === 0 ? '<div class="top-badge">🏆 Best Match!</div>' : ''}
+          <div class="rec-header">
+            <h2>${food.name}</h2>
+            <div class="emoji">${food.emoji}</div>
+          </div>
+          <p class="rec-desc">${food.desc}</p>
+
+          <div class="match-tags">
+            ${food.tags.map(t => `<span class="match-tag">${t}</span>`).join('')}
+          </div>
+
+          <div class="match-score">
+            <span class="score-label">Group Match</span>
+            <div class="score-bar">
+              <div class="score-fill" style="width:${food.score}%"></div>
+            </div>
+            <span class="score-num">${food.score}%</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between;
+            align-items:center; margin-bottom:15px;">
+            <span style="font-size:15px; color:#888;">
+              🏪 ${food.restaurant}
+            </span>
+            <span style="font-size:16px; font-weight:bold; color:#ff6b35;">
+              ${food.price}
+            </span>
+          </div>
+
+          <button class="order-btn"
+            onclick="orderThis('${food.restaurant}')">
+            🛒 Order This for Group!
+          </button>
+        </div>`
+    })
+
+    // Build vote section
+    const voteHTML = `
+      <div class="vote-section">
+        <h2>🗳️ Group Vote</h2>
+        <p>Let everyone vote on their favourite!</p>
+        <div class="vote-buttons">
+          ${foodOptions.map((f, i) => `
+            <button class="vote-btn" onclick="castVote(this, ${i})">
+              ${f.emoji} Option ${i + 1}
+            </button>`).join('')}
+        </div>
+      </div>`
+
+    // Inject all HTML
+    const resultsBox = document.getElementById('resultsBox')
+    resultsBox.style.display = 'block'
+    resultsBox.innerHTML = `
+
+      <!-- GROUP SUMMARY -->
+      <div class="group-summary">
+        <h2>👥 Group Members</h2>
+        ${membersHTML}
+      </div>
+
+      <!-- AI BADGE -->
+      <div class="ai-badge">
+        🤖 AI analyzed ${members.length} member(s) and found
+        ${foodOptions.length} perfect matches!
+      </div>
+
+      <!-- RECOMMENDATIONS -->
+      <h2 style="font-size:22px; color:#333;
+        margin-bottom:15px;">
+        🏆 Top Recommendations
+      </h2>
+      ${recsHTML}
+
+      <!-- VOTE -->
+      ${voteHTML}
+
+      <!-- NEW ORDER -->
+      <button class="new-order-btn"
+        onclick="window.location.href='group.html'">
+        🔄 Start New Group Order
+      </button>
+    `
+
+    // Animate score bars
+    setTimeout(() => {
+      document.querySelectorAll('.score-fill').forEach((bar, i) => {
+        bar.style.width = foodOptions[i].score + '%'
+      })
+    }, 100)
+  }
+
+  // ── ORDER THIS ──
+  function orderThis(restaurantName) {
+    // Find restaurant id
+    const restMap = {
+      'Spice Garden'  : 1,
+      'Biryani House' : 6,
+      'Pizza Planet'  : 3
+    }
+    const id = restMap[restaurantName] || 1
+    localStorage.setItem('selectedRestaurant', id)
+    window.location.href = 'restaurant.html'
+  }
+
+  // ── CAST VOTE ──
+  function castVote(btn, index) {
+    document.querySelectorAll('.vote-btn')
+      .forEach(b => b.classList.remove('voted'))
+    btn.classList.add('voted')
+    alert('You voted for ' + foodOptions[index].name + '! 🎉')
+  }
+
+  // ── START LOADING ──
+  window.onload = function() {
+    runLoadingSteps()
+  }
+
+</script>
+</body>
+</html>
